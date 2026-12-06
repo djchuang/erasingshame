@@ -38,17 +38,28 @@ jobs:
             git push
           fi
 
+      # Reads the Pages settings: with a custom domain (erasingshame.com) the base is "/",
+      # otherwise it's the github.io project path. A CUSTOM_DOMAIN repo variable overrides it.
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Configure domain
-        id: cfg
         run: |
-          if [ -n "${{ vars.CUSTOM_DOMAIN }}" ]; then
-            echo "${{ vars.CUSTOM_DOMAIN }}" > public/CNAME
-            echo "SITE_URL=https://${{ vars.CUSTOM_DOMAIN }}" >> "$GITHUB_ENV"
+          DOMAIN="${{ vars.CUSTOM_DOMAIN }}"
+          BASE_URL="${{ steps.pages.outputs.base_url }}"
+          if [ -z "$DOMAIN" ] && ! echo "$BASE_URL" | grep -q 'github\.io'; then
+            DOMAIN="${{ steps.pages.outputs.host }}"
+          fi
+          if [ -n "$DOMAIN" ]; then
+            echo "$DOMAIN" > public/CNAME
+            echo "SITE_URL=https://$DOMAIN" >> "$GITHUB_ENV"
             echo "BASE_PATH=/" >> "$GITHUB_ENV"
           else
             echo "SITE_URL=https://${{ github.repository_owner }}.github.io" >> "$GITHUB_ENV"
             echo "BASE_PATH=/${{ github.event.repository.name }}" >> "$GITHUB_ENV"
           fi
+          echo "Building for $(grep SITE_URL $GITHUB_ENV | tail -1) base $(grep BASE_PATH $GITHUB_ENV | tail -1)"
 
       - run: npm ci
       - run: npm run build
