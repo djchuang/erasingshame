@@ -1,0 +1,11 @@
+---
+import { getEpisodes } from '../lib/site';
+import PostCard from './PostCard.astro';
+import PostList from './PostList.astro';
+interface Props { count: number; layout: string; }
+const { count, layout } = Astro.props;
+const eps = (await getEpisodes()).slice(0, count);
+---
+{layout === 'grid'
+  ? <div class="card-grid">{eps.map((p) => <PostCard post={p} />)}</div>
+  : <PostList posts={eps} />}

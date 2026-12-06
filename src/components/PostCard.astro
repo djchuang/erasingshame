@@ -1,0 +1,18 @@
+---
+import { type Post, postLabel, postUrl, thumbnailFor, formatDate, url, SITE } from '../lib/site';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const thumb = thumbnailFor(post);
+---
+<article class="card">
+  <a class="card-media" href={url(postUrl(post))} tabindex="-1" aria-hidden="true">
+    {thumb
+      ? <img src={thumb.startsWith('/') ? url(thumb) : thumb} alt="" loading="lazy" width="480" height="270" />
+      : <span class="card-placeholder"><img src={url(SITE.logo)} alt="" width="72" height="72" loading="lazy" /></span>}
+  </a>
+  <div class="card-body">
+    <p class="card-label">{postLabel(post)}</p>
+    <h3 class="card-title"><a href={url(postUrl(post))}>{post.data.title}</a></h3>
+    <p class="card-date"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></p>
+  </div>
+</article>

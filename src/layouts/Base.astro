@@ -1,0 +1,126 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { SITE, NAV, SUBSCRIBE, SOCIAL, url } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+const { title, description = SITE.description, image, type = 'website', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} – ${SITE.title}` : `${SITE.title} – ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image.startsWith('http') ? image : url(image), Astro.site) : new URL(url(SITE.logo), Astro.site);
+const path = Astro.url.pathname;
+const isActive = (href: string) => href.startsWith('/') && path.startsWith(url(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={url('/wp-content/uploads/2018/06/erasing-shame-250px-white-150x150.png')} />
+    <link rel="alternate" type="application/rss+xml" title="Erasing Shame" href={url('/rss.xml')} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="branding" href={url('/')}>
+          <img class="logo" src={url(SITE.logo)} alt="" width="44" height="44" />
+          <span>
+            <span class="site-title">{SITE.title}</span>
+            <span class="site-description">{SITE.tagline}</span>
+          </span>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+        <nav id="primary-nav" class="primary-nav" aria-label="Main">
+          <ul>
+            {
+              NAV.map((item) => (
+                <li class={item.children ? 'has-children' : ''}>
+                  <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                  {item.children && (
+                    <ul class="sub-menu">
+                      {item.children.map((c) => (
+                        <li>
+                          <a href={url(c.href)}>{c.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))
+            }
+            <li class="nav-search">
+              <a href={url('/search/')} aria-label="Search">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+                <span>Search</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h2 class="footer-heading">Listen &amp; subscribe</h2>
+          <ul class="subscribe-links">
+            {SUBSCRIBE.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Follow</h2>
+          <ul class="footer-links">
+            {SOCIAL.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">It's safe to talk here</h2>
+          <p class="footer-text">
+            Erasing Shame is the digital outreach of <a href="https://camh.network/" target="_blank" rel="noopener">Christian Asian Mental Health</a>.
+            <a href={url('/contact/')}>Contact us</a>, anonymously if you'd like.
+          </p>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© {new Date().getFullYear()} <a href={url('/')}>{SITE.title}</a></span>
+        <a href="#main">To the top ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.getElementById('primary-nav');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        nav?.classList.toggle('open', !open);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import type { Post } from '../lib/site';
+interface Props { kicker: string; title: string; description?: string; posts: Post[]; base: string; current: number; total: number; }
+const { kicker, title, description, posts, base, current, total } = Astro.props;
+---
+<Base title={current > 1 ? `${title} – Page ${current}` : title} description={description || `${kicker}: ${title}`}>
+  <header class="archive-header wrap">
+    <p class="kicker">{kicker}</p>
+    <h1>{title}</h1>
+    {description && <p class="archive-description">{description}</p>}
+  </header>
+  <div class="wrap">
+    <div class="card-grid">{posts.map((p) => <PostCard post={p} />)}</div>
+    <Pagination base={base} current={current} total={total} />
+  </div>
+</Base>

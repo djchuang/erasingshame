@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+const bundle = url('/pagefind/');
+---
+<Base title="Search">
+  <link slot="head" rel="stylesheet" href={`${bundle}pagefind-ui.css`} />
+  <article class="entry">
+    <header class="entry-header wrap-narrow">
+      <h1 class="entry-title">Search</h1>
+    </header>
+    <div class="wrap-narrow">
+      <div id="search"></div>
+      <noscript>Search needs JavaScript. You can also browse <a href={url('/latest-episodes/')}>all episodes</a>.</noscript>
+    </div>
+  </article>
+  <script is:inline define:vars={{ bundle }}>
+    const s = document.createElement('script');
+    s.src = bundle + 'pagefind-ui.js';
+    s.onload = () => {
+      const q = new URLSearchParams(location.search).get('s') || new URLSearchParams(location.search).get('q');
+      const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false, bundlePath: bundle });
+      if (q) ui.triggerSearch(q);
+    };
+    document.head.appendChild(s);
+  </script>
+</Base>

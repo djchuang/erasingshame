@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import EpisodeList from '../components/EpisodeList.astro';
+import { url } from '../lib/site';
+---
+<Base title="Page not found" noindex>
+  <article class="entry">
+    <header class="entry-header wrap-narrow">
+      <h1 class="entry-title">Page not found</h1>
+    </header>
+    <div class="wrap-narrow entry-content">
+      <p>Sorry, that page isn't here. Try <a href={url('/search/')}>searching the site</a> or start with one of the latest episodes.</p>
+      <EpisodeList count={6} layout="grid" />
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,13 @@
+---
+import { url } from '../lib/site';
+interface Props { base: string; current: number; total: number; }
+const { base, current, total } = Astro.props;
+const href = (n: number) => url(n === 1 ? base : `${base}page/${n}/`);
+---
+{total > 1 && (
+  <nav class="pagination" aria-label="Pagination">
+    {current > 1 ? <a href={href(current - 1)}>← Newer</a> : <span />}
+    <span>Page {current} of {total}</span>
+    {current < total ? <a href={href(current + 1)}>Older →</a> : <span />}
+  </nav>
+)}

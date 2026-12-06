@@ -1,0 +1,9 @@
+---
+import { segments } from '../lib/site';
+import EpisodeList from './EpisodeList.astro';
+interface Props { html: string; }
+const segs = segments(Astro.props.html ?? '');
+---
+<div class="entry-content">
+  {segs.map((s) => (s.type === 'html' ? <Fragment set:html={s.html} /> : <EpisodeList count={s.count} layout={s.layout} />))}
+</div>

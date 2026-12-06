@@ -1,0 +1,316 @@
+{
+  "categories": [
+    {
+      "slug": "articles",
+      "name": "Articles",
+      "parent": null,
+      "description": ""
+    },
+    {
+      "slug": "camh-updates",
+      "name": "CAMH Updates",
+      "parent": null,
+      "description": ""
+    },
+    {
+      "slug": "episodes",
+      "name": "Episodes",
+      "parent": null,
+      "description": ""
+    },
+    {
+      "slug": "grieving-wholeheartedly",
+      "name": "Grieving Wholeheartedly",
+      "parent": null,
+      "description": ""
+    },
+    {
+      "slug": "mental-health",
+      "name": "Mental Health Series",
+      "parent": null,
+      "description": ""
+    },
+    {
+      "slug": "season1",
+      "name": "Season 1",
+      "parent": "episodes",
+      "description": ""
+    },
+    {
+      "slug": "season2",
+      "name": "Season 2",
+      "parent": "episodes",
+      "description": ""
+    },
+    {
+      "slug": "season3",
+      "name": "Season 3",
+      "parent": "episodes",
+      "description": ""
+    },
+    {
+      "slug": "season4",
+      "name": "Season 4",
+      "parent": "episodes",
+      "description": ""
+    },
+    {
+      "slug": "season5",
+      "name": "Season 5",
+      "parent": "episodes",
+      "description": ""
+    },
+    {
+      "slug": "season6",
+      "name": "Season 6",
+      "parent": "episodes",
+      "description": "encouraging Christian Asian Mental Health"
+    },
+    {
+      "slug": "season7",
+      "name": "Season 7",
+      "parent": "episodes",
+      "description": ""
+    },
+    {
+      "slug": "season8",
+      "name": "Season 8",
+      "parent": "episodes",
+      "description": ""
+    },
+    {
+      "slug": "seen",
+      "name": "Seen Series",
+      "parent": null,
+      "description": ""
+    },
+    {
+      "slug": "stories",
+      "name": "Stories",
+      "parent": null,
+      "description": ""
+    }
+  ],
+  "tags": [
+    {
+      "slug": "abuse",
+      "name": "abuse"
+    },
+    {
+      "slug": "anxiety",
+      "name": "anxiety"
+    },
+    {
+      "slug": "asian",
+      "name": "Asian"
+    },
+    {
+      "slug": "asian-americans",
+      "name": "Asian Americans"
+    },
+    {
+      "slug": "bipolar",
+      "name": "bipolar"
+    },
+    {
+      "slug": "book",
+      "name": "book"
+    },
+    {
+      "slug": "caregiving",
+      "name": "caregiving"
+    },
+    {
+      "slug": "chinese",
+      "name": "Chinese"
+    },
+    {
+      "slug": "christian",
+      "name": "Christian"
+    },
+    {
+      "slug": "church",
+      "name": "church"
+    },
+    {
+      "slug": "college",
+      "name": "college"
+    },
+    {
+      "slug": "conference",
+      "name": "conference"
+    },
+    {
+      "slug": "crisis",
+      "name": "crisis"
+    },
+    {
+      "slug": "culture",
+      "name": "culture"
+    },
+    {
+      "slug": "dating",
+      "name": "dating"
+    },
+    {
+      "slug": "death",
+      "name": "death"
+    },
+    {
+      "slug": "deconstruction",
+      "name": "deconstruction"
+    },
+    {
+      "slug": "depression",
+      "name": "depression"
+    },
+    {
+      "slug": "dryness",
+      "name": "dryness"
+    },
+    {
+      "slug": "emotions",
+      "name": "emotions"
+    },
+    {
+      "slug": "expectations",
+      "name": "expectations"
+    },
+    {
+      "slug": "faith",
+      "name": "faith"
+    },
+    {
+      "slug": "family",
+      "name": "family"
+    },
+    {
+      "slug": "filipino",
+      "name": "Filipino"
+    },
+    {
+      "slug": "grief",
+      "name": "grief"
+    },
+    {
+      "slug": "healing",
+      "name": "healing"
+    },
+    {
+      "slug": "help",
+      "name": "help"
+    },
+    {
+      "slug": "history",
+      "name": "history"
+    },
+    {
+      "slug": "honesty",
+      "name": "honesty"
+    },
+    {
+      "slug": "insomnia",
+      "name": "insomnia"
+    },
+    {
+      "slug": "jenn-suen-chen",
+      "name": "Jenn Suen Chen"
+    },
+    {
+      "slug": "jessica-cho",
+      "name": "Jessica Cho"
+    },
+    {
+      "slug": "leadership",
+      "name": "leadership"
+    },
+    {
+      "slug": "lies",
+      "name": "lies"
+    },
+    {
+      "slug": "marriage",
+      "name": "marriage"
+    },
+    {
+      "slug": "mental-health",
+      "name": "mental health"
+    },
+    {
+      "slug": "mindfulness",
+      "name": "mindfulness"
+    },
+    {
+      "slug": "ministry",
+      "name": "ministry"
+    },
+    {
+      "slug": "movies",
+      "name": "movies"
+    },
+    {
+      "slug": "pastor",
+      "name": "pastor"
+    },
+    {
+      "slug": "performance",
+      "name": "performance"
+    },
+    {
+      "slug": "postpartum",
+      "name": "postpartum"
+    },
+    {
+      "slug": "presentation",
+      "name": "presentation"
+    },
+    {
+      "slug": "raw",
+      "name": "raw"
+    },
+    {
+      "slug": "real",
+      "name": "real"
+    },
+    {
+      "slug": "redeemed",
+      "name": "redeemed"
+    },
+    {
+      "slug": "sex",
+      "name": "sex"
+    },
+    {
+      "slug": "singleness",
+      "name": "singleness"
+    },
+    {
+      "slug": "soul",
+      "name": "soul"
+    },
+    {
+      "slug": "spiritual-dryness",
+      "name": "spiritual dryness"
+    },
+    {
+      "slug": "spirituality",
+      "name": "spirituality"
+    },
+    {
+      "slug": "stroke",
+      "name": "stroke"
+    },
+    {
+      "slug": "technology",
+      "name": "technology"
+    },
+    {
+      "slug": "text",
+      "name": "text"
+    },
+    {
+      "slug": "trauma",
+      "name": "trauma"
+    }
+  ]
+}

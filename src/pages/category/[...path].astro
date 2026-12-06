@@ -1,0 +1,30 @@
+---
+import Archive from '../../components/Archive.astro';
+import { CATEGORIES, categoryPath, getPosts } from '../../lib/site';
+
+
+export async function getStaticPaths() {
+  const PER_PAGE = 12;
+  const posts = await getPosts();
+  const out: any[] = [];
+  for (const cat of CATEGORIES) {
+    const childSlugs = CATEGORIES.filter((c) => c.parent === cat.slug).map((c) => c.slug);
+    const list = posts.filter((p) => p.data.categories.includes(cat.slug) || p.data.categories.some((c) => childSlugs.includes(c)));
+    if (!list.length) continue;
+    const total = Math.ceil(list.length / PER_PAGE);
+    // WordPress serves both /category/episodes/season6/ and /category/season6/
+    const bases = [...new Set([categoryPath(cat.slug), cat.slug])];
+    for (const b of bases) {
+      for (let n = 1; n <= total; n++) {
+        out.push({
+          params: { path: n === 1 ? b : `${b}/page/${n}` },
+          props: { cat, posts: list.slice((n - 1) * PER_PAGE, n * PER_PAGE), current: n, total, base: `/category/${categoryPath(cat.slug)}/` },
+        });
+      }
+    }
+  }
+  return out;
+}
+const { cat, posts, current, total, base } = Astro.props;
+---
+<Archive kicker="Category" title={cat.name} description={cat.description} posts={posts} base={base} current={current} total={total} />

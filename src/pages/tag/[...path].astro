@@ -1,0 +1,25 @@
+---
+import Archive from '../../components/Archive.astro';
+import { TAGS, getPosts } from '../../lib/site';
+
+
+export async function getStaticPaths() {
+  const PER_PAGE = 12;
+  const posts = await getPosts();
+  const out: any[] = [];
+  for (const tag of TAGS) {
+    const list = posts.filter((p) => p.data.tags.includes(tag.slug));
+    if (!list.length) continue;
+    const total = Math.ceil(list.length / PER_PAGE);
+    for (let n = 1; n <= total; n++) {
+      out.push({
+        params: { path: n === 1 ? tag.slug : `${tag.slug}/page/${n}` },
+        props: { tag, posts: list.slice((n - 1) * PER_PAGE, n * PER_PAGE), current: n, total },
+      });
+    }
+  }
+  return out;
+}
+const { tag, posts, current, total } = Astro.props;
+---
+<Archive kicker="Tag" title={tag.name} posts={posts} base={`/tag/${tag.slug}/`} current={current} total={total} />

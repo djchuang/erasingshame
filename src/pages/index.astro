@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Body from '../components/Body.astro';
+
+const home = (await getCollection('pages', (p) => p.data.path === ''))[0];
+---
+<Base description={home?.data.description}>
+  <script is:inline slot="head" define:vars={{ searchUrl: import.meta.env.BASE_URL.replace(/\/$/, '') + '/search/' }}>
+    // Old WordPress search links look like /?s=term
+    const s = new URLSearchParams(location.search).get('s');
+    if (s) location.replace(searchUrl + '?q=' + encodeURIComponent(s));
+  </script>
+  <article class="entry home" data-pagefind-body>
+    <header class="entry-header wrap-narrow">
+      <h1 class="entry-title">{home?.data.title ?? 'Erasing Shame podcast'}</h1>
+    </header>
+    <div class="wrap-narrow">
+      <Body html={home?.rendered?.html ?? ''} />
+    </div>
+  </article>
+</Base>

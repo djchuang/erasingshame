@@ -1,0 +1,19 @@
+---
+import { url } from '../lib/site';
+interface Props { to: string; }
+const target = url(Astro.props.to);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target.startsWith('http') ? target : new URL(target, Astro.site).href} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p>This page has moved to <a href={target}>{target}</a>.</p>
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Body from '../components/Body.astro';
+import Redirect from '../components/Redirect.astro';
+import {
+  getPosts, isEpisode, postLabel, postUrl, formatDate, thumbnailFor, url, catBySlug, categoryPath, TAGS, type Post,
+} from '../lib/site';
+import redirects from '../data/redirects.json';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const pages = await getCollection('pages', (p) => p.data.path !== '' && !p.data.draft);
+  const taken = new Set<string>();
+  const out: any[] = [];
+  for (const p of posts) { taken.add(p.data.slug); out.push({ params: { slug: p.data.slug }, props: { kind: 'post', entry: p } }); }
+  for (const p of pages) { taken.add(p.data.path); out.push({ params: { slug: p.data.path }, props: { kind: 'page', entry: p } }); }
+  for (const [from, to] of Object.entries(redirects as Record<string, string>)) {
+    if (!taken.has(from)) out.push({ params: { slug: from }, props: { kind: 'redirect', to } });
+  }
+  return out;
+}
+
+type Props =
+  | { kind: 'post'; entry: Post }
+  | { kind: 'page'; entry: CollectionEntry<'pages'> }
+  | { kind: 'redirect'; to: string };
+
+const props = Astro.props as Props;
+
+let prev: Post | undefined, next: Post | undefined;
+if (props.kind === 'post' && isEpisode(props.entry)) {
+  const eps = (await getPosts()).filter(isEpisode);
+  const i = eps.findIndex((e) => e.id === props.entry.id);
+  next = eps[i - 1];
+  prev = eps[i + 1];
+}
+---
+{props.kind === 'redirect' && <Redirect to={props.to} />}
+
+{props.kind === 'page' && (
+  <Base title={props.entry.data.seoTitle ?? props.entry.data.title} description={props.entry.data.description} image={thumbnailFor(props.entry)}>
+    <article class="entry" data-pagefind-body>
+      <header class="entry-header wrap-narrow">
+        <h1 class="entry-title">{props.entry.data.title}</h1>
+      </header>
+      <div class="wrap-narrow">
+        <Body html={props.entry.rendered?.html ?? ''} />
+      </div>
+    </article>
+  </Base>
+)}
+
+{props.kind === 'post' && (() => {
+  const p = props.entry;
+  const cats = p.data.categories.map(catBySlug).filter(Boolean);
+  const tags = p.data.tags.map((t) => TAGS.find((x) => x.slug === t)).filter(Boolean);
+  return (
+    <Base title={p.data.seoTitle ?? p.data.title} description={p.data.description} image={thumbnailFor(p)} type="article">
+      <article class="entry" data-pagefind-body>
+        <header class="entry-header wrap-narrow">
+          <p class="kicker">
+            {cats.filter((c) => c!.slug !== 'episodes').length
+              ? cats.filter((c) => c!.slug !== 'episodes').map((c, i) => <>{i > 0 && ', '}<a href={url(`/category/${categoryPath(c!.slug)}/`)}>{c!.name}</a></>)
+              : <a href={url(`/category/${categoryPath(cats[0]?.slug ?? 'episodes')}/`)}>{postLabel(p)}</a>}
+          </p>
+          <h1 class="entry-title">{p.data.title}</h1>
+          <p class="entry-meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p>
+        </header>
+        <div class="wrap-narrow">
+          <Body html={p.rendered?.html ?? ''} />
+          {tags.length > 0 && (
+            <p class="entry-tags">
+              <span>Tags:</span>
+              {tags.map((t) => <a href={url(`/tag/${t!.slug}/`)}>{t!.name}</a>)}
+            </p>
+          )}
+          {p.data.comments && p.data.comments.length > 0 && (
+            <section class="comments">
+              <h2>{p.data.comments.length === 1 ? '1 comment' : `${p.data.comments.length} comments`}</h2>
+              {p.data.comments.map((c) => (
+                <div class="comment">
+                  <p class="comment-meta"><strong>{c.author}</strong> · {formatDate(new Date(c.date.replace(' ', 'T') + 'Z'))}</p>
+                  <p set:html={c.content.replace(/\n+/g, '<br>')} />
+                </div>
+              ))}
+            </section>
+          )}
+        </div>
+      </article>
+      {(prev || next) && (
+        <nav class="post-nav wrap-narrow" aria-label="More episodes">
+          {prev ? <a class="prev" href={url(postUrl(prev))}><span>← Previous episode</span>{prev.data.title}</a> : <span />}
+          {next ? <a class="next" href={url(postUrl(next))}><span>Next episode →</span>{next.data.title}</a> : <span />}
+        </nav>
+      )}
+    </Base>
+  );
+})()}
