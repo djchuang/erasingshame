@@ -21,7 +21,7 @@ export const GA_ID = 'G-VWCGD90C70';
  * The key is meant to be public. While it is empty, the page shows the email address instead of the form.
  */
 export const CONTACT_FORM = {
-  accessKey: '',
+  accessKey: '5ed23d0e-5aed-4794-807b-1942ae988fbd',
   // Web3Forms' shared hCaptcha key for free plans.
   hcaptchaSitekey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2',
 };
