@@ -15,4 +15,4 @@ Phone: 949-243-7260 (text or call)
 
 Or, you can use this contact form:
 
-<p class="notice">Send us a note at <a href="mailto:hello@erasingshame.com">hello@erasingshame.com</a>.</p>
+<p>%%CONTACT_FORM%%</p>

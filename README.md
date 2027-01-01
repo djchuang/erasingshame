@@ -53,6 +53,8 @@ Commit to `main` and the site rebuilds and deploys automatically.
 
 `<p>%%EPISODE_LIST:6:grid%%</p>` inside a page inserts the latest N episodes (`grid` or `list`). Use `all` in place of the number to list every episode.
 
+`<p>%%CONTACT_FORM%%</p>` inserts the contact form. [Web3Forms](https://web3forms.com) emails each message to the address its access key was created for (`CONTACT_FORM` in `src/lib/site.ts`). In the Web3Forms dashboard, hCaptcha must be turned on for the form, or spam can skip the captcha.
+
 ## Local development
 
 ```sh
