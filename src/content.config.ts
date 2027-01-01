@@ -19,7 +19,8 @@ const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
     ...common,
-    slug: z.string(),
+    // Optional: without it the URL comes from the file name. Use `id`, never `data.slug`, for URLs.
+    slug: z.string().optional(),
     categories: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     comments: z
