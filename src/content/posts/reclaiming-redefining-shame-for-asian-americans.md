@@ -5,6 +5,7 @@ date: "2026-05-28T09:33:27"
 modified: "2026-05-28T09:48:04"
 description: "Seattle-based therapist, author, and poet Sam Louie joins DJ Chuang to discuss his newly released workbook, Redefining Asian Shame: From Silence to Self-Acceptance — available now to download on Gumroad. (Listen to this…"
 slug: "reclaiming-redefining-shame-for-asian-americans"
+thumbnail: "/images/episodes/sam-louie-redefining-shame.jpg"
 categories: ["episodes"]
 ---
 

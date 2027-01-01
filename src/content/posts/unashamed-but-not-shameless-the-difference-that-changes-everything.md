@@ -5,6 +5,7 @@ date: "2026-05-19T21:03:46"
 modified: "2026-05-19T21:05:54"
 description: "Toni Kim has a new book coming in August 2026— Shame Redeemed: Learning to Live in Christ's Freedom . She is a Taiwanese-American pastor who tireless worked on a seminary thesis about shame in Scripture and this book…"
 slug: "unashamed-but-not-shameless-the-difference-that-changes-everything"
+thumbnail: "/images/episodes/toni-kim-unashamed-not-shameless.jpg"
 categories: ["episodes"]
 tags: ["book"]
 ---
