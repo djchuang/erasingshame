@@ -1,6 +1,9 @@
 ---
 import { SITE, CONTACT_FORM } from '../lib/site';
 const { accessKey, hcaptchaSitekey } = CONTACT_FORM;
+// recaptchacompat=off must be in the script URL, as in Web3Forms' own script. Without it, hCaptcha also
+// adds its answer to the form as a reCAPTCHA answer.
+const hcaptchaScript = 'https://js.hcaptcha.com/1/api.js?recaptchacompat=off';
 ---
 {!accessKey && <p class="notice">Send us a note at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>}
 
@@ -27,13 +30,13 @@ const { accessKey, hcaptchaSitekey } = CONTACT_FORM;
       <label for="cf-consent">I consent to share this message in a future episode <span>(optional)</span></label>
     </p>
 
-    <div class="h-captcha" data-sitekey={hcaptchaSitekey} data-recaptchacompat="off"></div>
+    <div class="h-captcha" data-sitekey={hcaptchaSitekey}></div>
     <noscript><p class="notice">This form needs JavaScript. You can email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> instead.</p></noscript>
 
     <button class="button" type="submit">Send message</button>
     <p class="form-status" role="status"></p>
   </form>
-  <script is:inline src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <script is:inline src={hcaptchaScript} async defer></script>
 )}
 
 <script>
