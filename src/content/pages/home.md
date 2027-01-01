@@ -37,7 +37,7 @@ Erasing Shame podcast is the digital outreach of [Christian Asian Mental Health]
 
 ### Featured on Apple Podcasts in 2021
 
-<figure class="wp-block-image size-full"><a href="https://www.instagram.com/p/COgygPKrVz_/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2023/11/may2021-apple-podcasts.jpg" alt="" class="wp-image-2593"/></a></figure>
+<figure class="wp-block-image size-full"><a href="https://www.instagram.com/p/COgygPKrVz_/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2023/11/may2021-apple-podcasts.jpg" alt="Apple Podcasts banner: Asian American Heritage Month 2021, Never Voiceless, Forward Together (opens Instagram post)" class="wp-image-2593"/></a></figure>
 
 ---
 
