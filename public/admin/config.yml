@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Settings for the post editor at /admin/. Docs: https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  repo: djchuang/erasingshame
+  branch: main # saving commits here, which publishes the site
+  auth_methods: [token]
+
+site_url: https://erasingshame.com
+logo_url: /wp-content/uploads/2018/06/erasing-shame-250px-white.png
+app_title: Erasing Shame
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+  yaml:
+    quote: double
+
+collections:
+  - name: posts
+    label: Episodes & articles
+    label_singular: Post
+    icon: podcasts
+    folder: src/content/posts
+    slug:
+      template: '{{title}}'
+      editable: [create] # renaming a published post would break its links
+      hint: The web address of the post. It can't be changed after the first save.
+    preview_path: '{{slug}}/'
+    aliases_field: false
+    summary: '{{title}}'
+    thumbnail: false
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Publish date
+        widget: datetime
+        format: YYYY-MM-DDTHH:mm:ss
+        default: '{{now}}'
+        hint: Shown on the post and used for ordering. A future date does not delay publishing.
+      - name: draft
+        label: Draft
+        widget: boolean
+        required: false
+        default: false
+        hint: Turn on to keep the post off the site. The repository is public, so a draft can still be read on GitHub.
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: One or two sentences for search engines and social cards.
+      - name: youtube
+        label: YouTube video ID
+        widget: string
+        required: false
+        hint: The 11 characters after "v=" in the video link. Used for the thumbnail.
+        pattern: ['^[\w-]{11}$', 'Enter only the 11-character ID, not the whole link']
+      - name: thumbnail
+        label: Thumbnail image
+        widget: image
+        required: false
+        hint: Only needed when there is no YouTube video, or to replace its thumbnail.
+      - name: categories
+        label: Categories
+        widget: relation
+        collection: _singletons
+        file: taxonomy
+        value_field: categories.*.slug
+        display_fields: [categories.*.name]
+        multiple: true
+        min: 1
+        default: [episodes]
+        hint: Keep "Episodes" for podcast episodes. Remove it for articles.
+      - name: tags
+        label: Tags
+        widget: relation
+        collection: _singletons
+        file: taxonomy
+        value_field: tags.*.slug
+        display_fields: [tags.*.name]
+        multiple: true
+        required: false
+        hint: To add a new tag, open "Categories & tags" first.
+      - &body
+        name: body
+        label: Body
+        widget: richtext
+        required: false
+        editor_components: [spotify, youtube, image, hr, table]
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    icon: description
+    folder: src/content/pages
+    create: false
+    delete: false
+    duplicate: false
+    slug: { editable: false }
+    nested: { depth: 3 }
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Description, widget: text, required: false }
+      - *body
+
+singletons:
+  - name: taxonomy
+    label: Categories & tags
+    icon: sell
+    file: src/data/taxonomy.json
+    fields:
+      - name: categories
+        label: Categories
+        label_singular: Category
+        widget: list
+        summary: '{{name}}'
+        collapsed: true
+        fields:
+          - { name: slug, label: Web address, widget: string, pattern: ['^[a-z0-9-]+$', 'Use lowercase letters, numbers and hyphens'] }
+          - { name: name, label: Name, widget: string }
+          - { name: parent, label: Parent category (web address), widget: string, required: false }
+          - { name: description, label: Description, widget: string, required: false }
+      - name: tags
+        label: Tags
+        label_singular: Tag
+        widget: list
+        summary: '{{name}}'
+        collapsed: true
+        fields:
+          - { name: slug, label: Web address, widget: string, pattern: ['^[a-z0-9-]+$', 'Use lowercase letters, numbers and hyphens'] }
+          - { name: name, label: Name, widget: string }

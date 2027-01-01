@@ -3,7 +3,17 @@
 Static site for the *Erasing Shame* podcast, built with [Astro](https://astro.build) and hosted on GitHub Pages.
 Content was migrated from the WordPress site, and every old URL (posts, pages, `/category/...`, `/tag/...`) still resolves.
 
-## Adding a new episode
+## Editing in the browser
+
+Go to [erasingshame.com/admin/](https://erasingshame.com/admin/) to add or edit posts, edit pages, and manage categories and tags. The editor is [Sveltia CMS](https://sveltiacms.app/en/docs).
+
+1. Choose **Sign In Using Access Token** and follow the link to create a GitHub token. Limit it to this repository, with **Contents: Read and write**. The token is kept in your browser, so don't sign in on a shared computer.
+2. Choose **New**, fill in the form, and use **Insert** in the body to add a Spotify or YouTube player.
+3. **Save** commits to `main`, which publishes the site. Turn on **Draft** to save without publishing. This repository is public, so drafts can be read on GitHub.
+
+The editor's settings are in `public/admin/config.yml`. New uploads go to `public/images/uploads/`.
+
+## Adding a new episode by hand
 
 Create `src/content/posts/<url-slug>.md`. The file name becomes the URL (`erasingshame.com/<url-slug>/`).
 

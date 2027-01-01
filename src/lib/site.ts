@@ -133,7 +133,7 @@ export function formatDate(d: Date): string {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
-export const postUrl = (p: Post) => `/${p.data.slug}/`;
+export const postUrl = (p: Post) => `/${p.id}/`;
 
 // ---------------------------------------------------------------- body rendering
 export type Segment = { type: 'html'; html: string } | { type: 'list'; count: number; layout: string };

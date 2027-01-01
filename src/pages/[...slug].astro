@@ -13,7 +13,7 @@ export async function getStaticPaths() {
   const pages = await getCollection('pages', (p) => p.data.path !== '' && !p.data.draft);
   const taken = new Set<string>();
   const out: any[] = [];
-  for (const p of posts) { taken.add(p.data.slug); out.push({ params: { slug: p.data.slug }, props: { kind: 'post', entry: p } }); }
+  for (const p of posts) { taken.add(p.id); out.push({ params: { slug: p.id }, props: { kind: 'post', entry: p } }); }
   for (const p of pages) { taken.add(p.data.path); out.push({ params: { slug: p.data.path }, props: { kind: 'page', entry: p } }); }
   for (const [from, to] of Object.entries(redirects as Record<string, string>)) {
     if (!taken.has(from)) out.push({ params: { slug: from }, props: { kind: 'redirect', to } });
