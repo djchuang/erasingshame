@@ -13,6 +13,9 @@ export const SITE = {
   email: 'hello@erasingshame.com',
 };
 
+/** Google Analytics 4 measurement ID. Loaded on every page of the production build. */
+export const GA_ID = 'G-VWCGD90C70';
+
 export const NAV = [
   {
     label: 'About',

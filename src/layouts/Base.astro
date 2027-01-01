@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { SITE, NAV, SUBSCRIBE, SOCIAL, url } from '../lib/site';
+import { SITE, GA_ID, NAV, SUBSCRIBE, SOCIAL, url } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -36,6 +36,17 @@ const isActive = (href: string) => href.startsWith('/') && path.startsWith(url(h
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={url('/wp-content/uploads/2018/06/erasing-shame-250px-white-150x150.png')} />
     <link rel="alternate" type="application/rss+xml" title="Erasing Shame" href={url('/rss.xml')} />
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+        <script is:inline define:vars={{ GA_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('js', new Date());
+          gtag('config', GA_ID);
+        </script>
+      </>
+    )}
     <slot name="head" />
   </head>
   <body>
