@@ -16,6 +16,16 @@ export const SITE = {
 /** Google Analytics 4 measurement ID. Loaded on every page of the production build. */
 export const GA_ID = 'G-VWCGD90C70';
 
+/**
+ * Contact form on /contact/. Web3Forms emails each message to the address its access key was created for.
+ * The key is meant to be public. While it is empty, the page shows the email address instead of the form.
+ */
+export const CONTACT_FORM = {
+  accessKey: '',
+  // Web3Forms' shared hCaptcha key for free plans.
+  hcaptchaSitekey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2',
+};
+
 export const NAV = [
   {
     label: 'About',
@@ -136,17 +146,18 @@ export function formatDate(d: Date): string {
 export const postUrl = (p: Post) => `/${p.id}/`;
 
 // ---------------------------------------------------------------- body rendering
-export type Segment = { type: 'html'; html: string } | { type: 'list'; count: number; layout: string };
+export type Segment = { type: 'html'; html: string } | { type: 'list'; count: number; layout: string } | { type: 'contact-form' };
 
-/** Split rendered HTML on episode-list markers left by the WordPress importer. */
+/** Split rendered HTML on episode-list and contact-form markers. */
 export function segments(html: string): Segment[] {
   const out: Segment[] = [];
-  const re = /<p>%%EPISODE_LIST:(\d+|all):(\w+)%%<\/p>/g;
+  const re = /<p>%%(?:EPISODE_LIST:(\d+|all):(\w+)|CONTACT_FORM)%%<\/p>/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(html))) {
     out.push({ type: 'html', html: fixHtml(html.slice(last, m.index)) });
-    out.push({ type: 'list', count: m[1] === 'all' ? Infinity : Number(m[1]), layout: m[2] });
+    if (!m[1]) out.push({ type: 'contact-form' });
+    else out.push({ type: 'list', count: m[1] === 'all' ? Infinity : Number(m[1]), layout: m[2] });
     last = m.index + m[0].length;
   }
   out.push({ type: 'html', html: fixHtml(html.slice(last)) });
