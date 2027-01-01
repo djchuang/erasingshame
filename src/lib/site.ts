@@ -141,12 +141,12 @@ export type Segment = { type: 'html'; html: string } | { type: 'list'; count: nu
 /** Split rendered HTML on episode-list markers left by the WordPress importer. */
 export function segments(html: string): Segment[] {
   const out: Segment[] = [];
-  const re = /<p>%%EPISODE_LIST:(\d+):(\w+)%%<\/p>/g;
+  const re = /<p>%%EPISODE_LIST:(\d+|all):(\w+)%%<\/p>/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(html))) {
     out.push({ type: 'html', html: fixHtml(html.slice(last, m.index)) });
-    out.push({ type: 'list', count: Number(m[1]), layout: m[2] });
+    out.push({ type: 'list', count: m[1] === 'all' ? Infinity : Number(m[1]), layout: m[2] });
     last = m.index + m[0].length;
   }
   out.push({ type: 'html', html: fixHtml(html.slice(last)) });
