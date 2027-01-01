@@ -51,7 +51,7 @@ Commit to `main` and the site rebuilds and deploys automatically.
 | Short links and old-URL redirects | `src/data/redirects.json` |
 | Images from WordPress | `public/wp-content/uploads/` (same paths as before) |
 
-`<p>%%EPISODE_LIST:6:grid%%</p>` inside a page inserts the latest N episodes (`grid` or `list`).
+`<p>%%EPISODE_LIST:6:grid%%</p>` inside a page inserts the latest N episodes (`grid` or `list`). Use `all` in place of the number to list every episode.
 
 ## Local development
 
