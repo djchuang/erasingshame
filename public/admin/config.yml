@@ -105,14 +105,22 @@ collections:
     label_singular: Page
     icon: description
     folder: src/content/pages
-    create: false
     delete: false
-    duplicate: false
-    slug: { editable: false }
-    nested: { depth: 3 }
+    slug:
+      template: '{{title}}'
+      editable: [create] # renaming a published page would break its links
+      hint: The web address of the page. It can't be changed after the first save.
+    nested: { depth: 3, subfolders: false }
+    meta: { path: {} } # adds the Parent Folder field, e.g. "about" for /about/page-name/
     summary: '{{title}}'
     fields:
       - { name: title, label: Title, widget: string }
+      - name: draft
+        label: Draft
+        widget: boolean
+        required: false
+        default: false
+        hint: Turn on to keep the page off the site. The repository is public, so a draft can still be read on GitHub.
       - { name: description, label: Description, widget: text, required: false }
       - *body
 

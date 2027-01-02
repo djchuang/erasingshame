@@ -4,17 +4,18 @@ import Base from '../layouts/Base.astro';
 import Body from '../components/Body.astro';
 import Redirect from '../components/Redirect.astro';
 import {
-  getPosts, isEpisode, postLabel, postUrl, formatDate, thumbnailFor, url, catBySlug, categoryPath, TAGS, type Post,
+  getPosts, isEpisode, postLabel, postUrl, pagePath, formatDate, thumbnailFor, url, catBySlug, categoryPath, TAGS, type Post,
 } from '../lib/site';
 import redirects from '../data/redirects.json';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  const pages = await getCollection('pages', (p) => p.data.path !== '' && !p.data.draft);
+  const pages = await getCollection('pages', (p) => pagePath(p) !== '' && !p.data.draft);
   const taken = new Set<string>();
   const out: any[] = [];
   for (const p of posts) { taken.add(p.id); out.push({ params: { slug: p.id }, props: { kind: 'post', entry: p } }); }
-  for (const p of pages) { taken.add(p.data.path); out.push({ params: { slug: p.data.path }, props: { kind: 'page', entry: p } }); }
+  // A new page can't take over the address of an existing post.
+  for (const p of pages.filter((p) => !taken.has(pagePath(p)))) { taken.add(pagePath(p)); out.push({ params: { slug: pagePath(p) }, props: { kind: 'page', entry: p } }); }
   for (const [from, to] of Object.entries(redirects as Record<string, string>)) {
     if (!taken.has(from)) out.push({ params: { slug: from }, props: { kind: 'redirect', to } });
   }
