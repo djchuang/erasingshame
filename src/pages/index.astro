@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { pagePath } from '../lib/site';
 import Base from '../layouts/Base.astro';
 import Body from '../components/Body.astro';
 
-const home = (await getCollection('pages', (p) => p.data.path === ''))[0];
+const home = (await getCollection('pages', (p) => pagePath(p) === ''))[0];
 ---
 <Base description={home?.data.description}>
   <script is:inline slot="head" define:vars={{ searchUrl: import.meta.env.BASE_URL.replace(/\/$/, '') + '/search/' }}>

@@ -33,7 +33,9 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     ...common,
-    path: z.string(),
+    date: common.date.optional(),
+    // Optional: without it the URL comes from the file's place in the folder. Use `pagePath`, never `data.path`, for URLs.
+    path: z.string().optional(),
     menuOrder: z.number().optional(),
   }),
 });

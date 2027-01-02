@@ -143,6 +143,9 @@ export function formatDate(d: Date): string {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
+/** URL path of a page without slashes at the ends. The home page's is ''. */
+export const pagePath = (p: Page) => p.data.path ?? p.id;
+
 export const postUrl = (p: Post) => `/${p.id}/`;
 
 // ---------------------------------------------------------------- body rendering
