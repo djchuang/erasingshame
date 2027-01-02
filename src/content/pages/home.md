@@ -16,10 +16,6 @@ wpId: 1739
 
 <ul class="subscribe-links"><li><a href="https://open.spotify.com/show/25POs60z8i5rgQ0DzCB8kd" rel="noopener" target="_blank">Spotify</a></li><li><a href="https://podcasts.apple.com/us/podcast/erasing-shame/id1343617731?ls=1" rel="noopener" target="_blank">Apple Podcasts</a></li><li><a href="https://www.youtube.com/erasingshame/" rel="noopener" target="_blank">YouTube</a></li><li><a href="https://music.amazon.com/podcasts/e2029be6-d330-4ad0-ac1c-f88446ec3d62/erasing-shame" rel="noopener" target="_blank">Amazon Music</a></li><li><a href="https://anchor.fm/s/dd1d1fb8/podcast/rss" rel="noopener" target="_blank">RSS</a></li></ul>
 
-### About
-
-Erasing Shame podcast is the digital outreach of [Christian Asian Mental Health](https://camh.network/). [Learn More »](/about/)
-
 ### Latest Episodes
 
 %%EPISODE_LIST:6:grid%%
@@ -80,6 +76,6 @@ Erasing Shame podcast is the digital outreach of [Christian Asian Mental Health]
 
 ***
 
-## It's Safe to Talk Here
+## Erasing Shame, Together
 
 The Erasing Shame team would love to hear from you. [Contact us](/contact) (anonymously, if you'd like) and we'll keep our communications confidential. We believe you can experience more quality of life, together.
