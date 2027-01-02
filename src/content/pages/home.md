@@ -1,12 +1,12 @@
 ---
 title: "Erasing Shame podcast"
-wpId: 1739
-date: "2025-08-25T16:45:41"
-modified: "2025-08-25T16:45:43"
-seoTitle: "Erasing Shame podcast - encouraging Christian Asian mental health"
 description: "Erasing Shame podcast is about honest talk for healthy living—mentally, emotionally, relationally, personally, and spiritually—compassion and care for everyone."
-path: ""
+date: "2025-08-25T16:45:41"
 menuOrder: 0
+modified: "2025-08-25T16:45:43"
+path: ""
+seoTitle: "Erasing Shame podcast - encouraging Christian Asian mental health"
+wpId: 1739
 ---
 
 <iframe style="border-radius:12px" src="https://open.spotify.com/embed/show/25POs60z8i5rgQ0DzCB8kd?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -24,22 +24,16 @@ Erasing Shame podcast is the digital outreach of [Christian Asian Mental Health]
 %%EPISODE_LIST:6:grid%%
 
 <div class="wp-block-buttons">
-<div class="wp-block-button aligncenter is-style-outline"><a class="wp-block-button__link wp-element-button" href="/all-episodes/" style="border-radius:2px">Browse More episodes</a></div>
+<div class="wp-block-button aligncenter is-style-outline"><a class="wp-block-button__link wp-element-button" href="/all-episodes/" style="border-radius:2px">BROWSE MORE EPISODES</a></div> &nbsp; &nbsp; <div class="wp-block-button is-style-fill"><a class="wp-block-button__link has-accent-background-color has-background wp-element-button" href="/tag/book/">BOOK AUTHORS ON ERASING SHAME</a></div>
 </div>
 
-• • •
-
-<div class="wp-block-buttons">
-<div class="wp-block-button is-style-fill"><a class="wp-block-button__link has-accent-background-color has-background wp-element-button" href="/tag/book/">BOOK AUTHORS ON ERASING SHAME</a></div>
-</div>
-
----
+***
 
 ### Featured on Apple Podcasts in 2021
 
 <figure class="wp-block-image size-full"><a href="https://www.instagram.com/p/COgygPKrVz_/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2023/11/may2021-apple-podcasts.jpg" alt="Apple Podcasts banner: Asian American Heritage Month 2021, Never Voiceless, Forward Together (opens Instagram post)" class="wp-image-2593"/></a></figure>
 
----
+***
 
 ### Comments about Erasing Shame
 
@@ -83,7 +77,7 @@ Erasing Shame podcast is the digital outreach of [Christian Asian Mental Health]
 </div>
 </div>
 
----
+***
 
 ## It's Safe to Talk Here
 
