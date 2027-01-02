@@ -1,5 +1,6 @@
 ---
 title: "Erasing Shame podcast"
+draft: false
 description: "Erasing Shame podcast is about honest talk for healthy living—mentally, emotionally, relationally, personally, and spiritually—compassion and care for everyone."
 date: "2025-08-25T16:45:41"
 menuOrder: 0
@@ -81,4 +82,4 @@ Erasing Shame podcast is the digital outreach of [Christian Asian Mental Health]
 
 ## It's Safe to Talk Here
 
-The Erasing Shame team would love to hear from you any time. [Contact us](/contact) (anonymously, if you'd like) and we'll keep our communications confidential. We are here to support you and believe that you can experience more of the abundant life.
+The Erasing Shame team would love to hear from you. [Contact us](/contact) (anonymously, if you'd like) and we'll keep our communications confidential. We believe you can experience more quality of life, together.
