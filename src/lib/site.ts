@@ -68,7 +68,6 @@ export const SOCIAL = [
   { label: 'Instagram', href: 'https://www.instagram.com/erasingshame/' },
   { label: 'YouTube', href: 'https://www.youtube.com/user/erasingshame/' },
   { label: 'Facebook', href: 'https://facebook.com/erasingshame' },
-  { label: 'Email', href: 'mailto:hello@erasingshame.com' },
 ];
 
 // ---------------------------------------------------------------- URLs
