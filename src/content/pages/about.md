@@ -1,11 +1,12 @@
 ---
 title: "About"
-wpId: 7
-date: "2026-05-28T10:21:48"
-modified: "2026-05-28T10:21:48"
+draft: false
 description: "We are erasing shame through honest talk for healthy living—emotionally, mentally, spiritually, relationally, and personally, so Asian Americans and non-Asians alike can go from merely surviving to growing and thriving.…"
-path: "about"
+date: "2026-05-28T10:21:48"
 menuOrder: 0
+modified: "2026-05-28T10:21:48"
+path: "about"
+wpId: 7
 ---
 
 We are **erasing shame** through honest talk for healthy living—emotionally, mentally, spiritually, relationally, and personally, so Asian Americans and non-Asians alike can go from merely surviving to growing and thriving.
@@ -16,23 +17,19 @@ In previous seasons of Erasing Shame, we covered many different aspects and dime
 
 Plus, we produced a special series—[erasing shame about mental health in Asian American communities](/2018-summer-series/)—premiered in the summer of 2018.
 
-<ul class="subscribe-links"><li><a href="https://open.spotify.com/show/25POs60z8i5rgQ0DzCB8kd" rel="noopener" target="_blank">Spotify</a></li><li><a href="https://podcasts.apple.com/us/podcast/erasing-shame/id1343617731?ls=1" rel="noopener" target="_blank">Apple Podcasts</a></li><li><a href="https://www.youtube.com/erasingshame/" rel="noopener" target="_blank">YouTube</a></li><li><a href="https://music.amazon.com/podcasts/e2029be6-d330-4ad0-ac1c-f88446ec3d62/erasing-shame" rel="noopener" target="_blank">Amazon Music</a></li><li><a href="https://anchor.fm/s/dd1d1fb8/podcast/rss" rel="noopener" target="_blank">RSS</a></li></ul>
-
-### Here's Where You Come In
+### Erasing Shame, Together
 
 We are erasing shame together. **We're in this together** and we need you to partner with us—by subscribing, sharing, and supporting. We can do so much more together.
 
-The Erasing Shame podcast is the digital outreach of [Christian Asian Mental Health](https://camh.network). Your partnership in this work will empower more people in our Asian American communities to experience compassion and care through the challenges of life. [Donate online via DeoWorks (our fiscal sponsor).](/donate/ "Donate online.")
+The Erasing Shame podcast is the digital outreach of [Christian Asian Mental Health](https://camh.network). Your partnership in this work will reach more people in our Asian American communities to hear honest words that light the way out of shame's darkness. [Donate online](/donate/ "Donate online.").
 
-<figure class="wp-block-image aligncenter size-medium is-resized"><a href="https://camh.network" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2023/03/CAMH_logo_2023_block-300x202.png" alt="Christian Asian Mental Health" class="wp-image-2174" style="width:226px;height:auto"/></a></figure>
-
----
+***
 
 ### Podcast Co-Hosts
 
 <figure class="wp-block-image alignleft size-thumbnail"><img src="/wp-content/uploads/2025/09/djchuang25_br-150x150.jpg" alt="DJ Chuang" class="wp-image-2995" style="aspect-ratio:1;object-fit:cover"/></figure>
 
-**DJ Chuang** is currently working as an internet engineer and lives in Orange County, California and he is an Asian American of Chinese descent. He has personally experienced how shame-based cultures can hold people back from human flourishing and healthy living. He is long-time blogger at [djchuang.com](http://djchuang.com).
+**DJ Chuang** works as a digital strategy consultant, lives in Orange County, California, and he is an Asian American of Chinese descent. He has personally experienced how shame-based cultures can hold people back from human flourishing and healthy living. He is long-time blogger at [djchuang.com](http://djchuang.com).
 
 <figure class="wp-block-image alignleft size-thumbnail"><img src="/wp-content/uploads/2025/04/aggiepark_-150x150.jpg" alt="aggie park" class="wp-image-2916"/></figure>
 
@@ -40,19 +37,20 @@ The Erasing Shame podcast is the digital outreach of [Christian Asian Mental Hea
 
 **Aggie Park**
 
-By the grace of Jesus, i am who i am today—but i spent most of my life being who ***others*** expected me to be.
+By the grace of Jesus, i am who i am today—but i spent most of my life being who **_others_** expected me to be.
 
 Born in Indonesia, raised in Germany, and now living in the U.S., i grew up in a world where obedience was survival, fear was the norm, emotions were weakness, and shame was a way of life. My childhood was marked by physical and emotional abuse, but in my culture, you didn’t question it. You didn’t heal from it. You buried it, smiled, and performed. That’s what i did. i became who others wanted me to be. i excelled in the false version of me. i obeyed. And i suffered in silence.
 
 But Jesus.
 
-He stepped into my story, into my deepest wounds, and into the places i thought were too broken to fix. He’s been peeling back the layers, showing me who ***He*** created me to be—not who culture, family, or past trauma tried to mold me into. And i've decided: i will no longer live for the approval of those who don’t have the final say over me. *Jesus does.*
+He stepped into my story, into my deepest wounds, and into the places i thought were too broken to fix. He’s been peeling back the layers, showing me who **_He_** created me to be—not who culture, family, or past trauma tried to mold me into. And i've decided: i will no longer live for the approval of those who don’t have the final say over me. _Jesus does._
 
 <details class="wp-block-details"><summary>Read more of Aggie's story</summary>
-<p id="block-c161cc87-7def-43ba-91bb-3f5637c39861">That’s why i’m here. That’s why i care so deeply about healing—the kind that doesn’t just make the pain tolerable but actually&nbsp;<em>sets you free.</em>&nbsp;i know what it’s like to live in a prison of silence, and i also know the power of a Savior who breaks every chain. No heart is too shattered. No story is too far gone. And my prayer for this podcast is that as we get raw and real, you, too, will step into the healing and freedom that Jesus already purchased for you on the cross.</p>
-<p id="block-7c9e7bcd-8519-45ef-86de-bb85d0652eee">Beyond the mic, i’m a marathon runner (yes,&nbsp;i&nbsp;<em>voluntarily</em>&nbsp;run 26.2 miles for&nbsp;fun—runners understand, lol!), a boba addict, and an unapologetic lover of all things pink, glittery, and extra.&nbsp;i've&nbsp;walked the runways of pageants, modeled in front of cameras, and dabbled in the music world—but none of that compares to the joy of knowing Jesus and sharing His redeeming love.</p>
-<p>So let’s talk. Let’s shatter the silence. Let’s confront the shame. And let’s step into the fullness of who&nbsp;<strong><em><u>Jesus</u></em></strong>&nbsp;created us to be—because&nbsp;<em>you were never meant to stay in the dark.</em></p>
-</details>
+
+That’s why i’m here. That’s why i care so deeply about healing—the kind that doesn’t just make the pain tolerable but actually&nbsp;<em>sets you free.</em>&nbsp;i know what it’s like to live in a prison of silence, and i also know the power of a Savior who breaks every chain. No heart is too shattered. No story is too far gone. And my prayer for this podcast is that as we get raw and real, you, too, will step into the healing and freedom that Jesus already purchased for you on the cross.
+
+Beyond the mic, i’m a marathon runner (yes,&nbsp;i&nbsp;<em>voluntarily</em>&nbsp;run 26.2 miles for&nbsp;fun—runners understand, lol!), a boba addict, and an unapologetic lover of all things pink, glittery, and extra.&nbsp;i've&nbsp;walked the runways of pageants, modeled in front of cameras, and dabbled in the music world—but none of that compares to the joy of knowing Jesus and sharing His redeeming love.</p>
+<p>So let’s talk. Let’s shatter the silence. Let’s confront the shame. And let’s step into the fullness of who&nbsp;<strong><em><u>Jesus</u></em></strong>&nbsp;created us to be—because&nbsp;<em>you were never meant to stay in the dark.</em></details>
 
 #### Season 7 Co-Host
 
@@ -74,11 +72,11 @@ There is much to learn and unlearn. Thank you Jesus Christ for keeping me alive 
 
 <figure class="wp-block-image alignleft size-large is-resized"><img src="/wp-content/uploads/2021/01/leahabraham9.jpg" alt="Leah Abraham" class="wp-image-1447" style="width:150px"/></figure>
 
-**Leah Abraham** (she/her) is a writer, storyteller, award-winning journalist, and editor-in-chief of [SheLoves Magazine](https://shelovesmagazine.com/). She grew up in India and relocated to the U.S. in her teens. She currently lives in Southwest Virginia with her husband and two cats. Her life’s calling is to be the best cat mom ever and to decolonize the world around her. You can follow her on [Instagram](http://instagram.com/leahabraham9).
+**Leah Abraham** (she/her) is a writer, storyteller, award-winning journalist, and was editor-in-chief of SheLoves Magazine. She grew up in India and relocated to the U.S. in her teens. She lived in Southwest Virginia with her husband and two cats. Her life’s calling is to be the best cat mom ever and to decolonize the world around her. You can follow her on [Instagram](http://instagram.com/leahabraham9).
 
 #### Season 4 Co-Host
 
-**Helen Choi** is Korean Canadian. Helen Choi works as a dynamic, empathetic and experienced fundraiser. She is also a leading public relations consultant to nonprofits, public sector organizations and socially conscious driven for-profit enterprises. She is a strong advocate for compassion, generosity and thoughtful investment in causes related to vulnerable women and children. Learn more about her at [iamhelenchoi.com](http://www.iamhelenchoi.com/).
+**Helen Hyo-Kyung Choi** is Korean Canadian. Helen works as a dynamic, empathetic and experienced fundraiser. She is also a leading public relations consultant to nonprofits, public sector organizations and socially conscious driven for-profit enterprises. She is a strong advocate for compassion, generosity and thoughtful investment in causes related to vulnerable women and children. Learn more about her at [iamhelenchoi.com](http://www.iamhelenchoi.com/).
 
 #### Season 3 Co-Host
 
@@ -86,7 +84,7 @@ There is much to learn and unlearn. Thank you Jesus Christ for keeping me alive 
 
 **Nancy Ly** is a 2nd generation Chinese/Vietnamese American. She is a graduate of Cal Berkeley where she studied Psychology and Education. She has a vast range of experiences in the community and nonprofit arenas, corporate HR, entrepreneurial leadership, and church ministry. Her greatest desire is to see people step into their full potential to make an impact and difference in the world. She has travelled to nearly 25 countries and is in process of becoming an Internationally Certified English Language Instructor and is also in process of writing a book to help bridge the Asian and American experiences and identity.
 
-Nancy Ly is now working as a Cultural and Performance Coach, specializing in therapy-coaching for clients who identify as BIPOC, biracial, bicultural & multicultural. Connect with Nancy on Instagram [instagram.com/befreewithnancyly](https://www.instagram.com/befreewithnancyly/).
+Nancy Ly worked as a Cultural and Performance Coach, specializing in therapy-coaching for clients who identify as BIPOC, biracial, bicultural & multicultural; Nancy on Instagram [@befreewithnancyly](https://www.instagram.com/befreewithnancyly/).
 
 #### Season 2 Co-Host
 
@@ -98,9 +96,9 @@ Nancy Ly is now working as a Cultural and Performance Coach, specializing in the
 
 <figure class="wp-block-image alignleft"><img src="/wp-content/uploads/2018/02/eunice-lee-podcaster.png" alt="" class="wp-image-298"/></figure>
 
-**Eunice Lee**grew up on the East Coast and came to Los Angeles 10 years ago to work in non-profit for Asian-Americans youth. Since then, she has worked with undocumented women in domestic violent relationships and children who have experienced abuse. She has seen how shame can take us hostage and keep us from emotional and relational freedom. As a parent, she hope this dialogue of erasing shame will give her son more freedom, empathy and connection. Eunice work as a therapist in LA, specializing in bi-cultural and cross-cultural individual and family issues. Website: [euniceleetherapy.com](http://euniceleetherapy.com)
+**Eunice Lee** grew up on the East Coast and came to Los Angeles 10 years ago to work in non-profit for Asian-Americans youth. Since then, she has worked with undocumented women in domestic violent relationships and children who have experienced abuse. She has seen how shame can take us hostage and keep us from emotional and relational freedom. As a parent, she hope this dialogue of erasing shame will give her son more freedom, empathy and connection. Eunice work as a therapist in LA, specializing in bi-cultural and cross-cultural individual and family issues. Website: [euniceleetherapy.com](http://euniceleetherapy.com)
 
----
+***
 
 ### Episodes and Articles
 
